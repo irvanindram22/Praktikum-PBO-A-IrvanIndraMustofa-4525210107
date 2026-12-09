@@ -1,0 +1,77 @@
+@startuml
+entity users {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+  email : varchar
+  role : varchar
+}
+entity play_station_types {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+}
+entity play_stations {
+  * id : bigint <<PK>>
+  --
+  play_station_type_id : bigint <<FK>>
+  code : varchar
+  hourly_rate : bigint
+  status : varchar
+}
+entity game_categories {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+}
+entity games {
+  * id : bigint <<PK>>
+  --
+  game_category_id : bigint <<FK>>
+  title : varchar
+}
+entity game_play_station_type {
+  * id : bigint <<PK>>
+  --
+  game_id : bigint <<FK>>
+  play_station_type_id : bigint <<FK>>
+}
+entity rentals {
+  * id : bigint <<PK>>
+  --
+  customer_id : bigint <<FK>>
+  starts_at : datetime
+  ends_at : datetime
+  total_amount : bigint
+  status : varchar
+}
+entity rental_details {
+  * id : bigint <<PK>>
+  --
+  rental_id : bigint <<FK>>
+  play_station_id : bigint <<FK>>
+  subtotal : bigint
+}
+entity payments {
+  * id : bigint <<PK>>
+  --
+  rental_id : bigint <<FK>>
+  amount : bigint
+  status : varchar
+}
+entity returns {
+  * id : bigint <<PK>>
+  --
+  rental_id : bigint <<FK>>
+  fine_amount : bigint
+}
+users ||--o{ rentals
+play_station_types ||--o{ play_stations
+game_categories ||--o{ games
+games ||--o{ game_play_station_type
+play_station_types ||--o{ game_play_station_type
+rentals ||--|{ rental_details
+play_stations ||--o{ rental_details
+rentals ||--o{ payments
+rentals ||--o| returns
+@enduml

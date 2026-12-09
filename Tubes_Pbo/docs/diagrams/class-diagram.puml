@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class UserAccount {
+  #id: int
+  #name: string
+  #email: string
+  +getRole(): string
+  +getPermissions(): array
+  +canManageRental(): bool
+}
+class AdminAccount
+class CustomerAccount
+UserAccount <|-- AdminAccount
+UserAccount <|-- CustomerAccount
+
+interface RentalCalculatorInterface {
+  +calculateTotal(rate:int, duration:int): int
+  +calculateDuration(start, end): int
+}
+class HourlyRentalCalculator
+class DailyRentalCalculator
+RentalCalculatorInterface <|.. HourlyRentalCalculator
+RentalCalculatorInterface <|.. DailyRentalCalculator
+
+class Rental {
+  +customerId: int
+  +startsAt: DateTimeImmutable
+  +endsAt: DateTimeImmutable
+  -details: RentalDetail[]
+  +addDetail(detail): void
+  +total(): int
+}
+class RentalDetail {
+  +playStationId: int
+  +durationHours: int
+  +hourlyRate: int
+  +subtotal: int
+}
+Rental "1" *-- "1..*" RentalDetail
+
+class PlayStationService
+interface PlayStationRepositoryInterface
+class EloquentPlayStationRepository
+class PlayStationController
+PlayStationService --> PlayStationRepositoryInterface
+EloquentPlayStationRepository ..|> PlayStationRepositoryInterface
+PlayStationController --> PlayStationService
+@enduml

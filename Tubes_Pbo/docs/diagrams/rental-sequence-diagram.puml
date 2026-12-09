@@ -1,0 +1,24 @@
+@startuml
+actor Customer
+participant "REST API" as API
+participant "RentalController" as Controller
+participant "Form Request / Validator" as Validator
+participant "Rental Service / Use Case" as Service
+participant "PlayStation Repository" as Repo
+database MySQL
+
+Customer -> API: POST /api/rentals
+API -> Controller: store(request)
+Controller -> Validator: validate payload
+Validator --> Controller: validated data
+Controller -> Service: createRental(data, customer)
+Service -> Repo: lock and load unit
+Repo -> MySQL: SELECT ... FOR UPDATE
+MySQL --> Repo: unit
+Repo --> Service: unit
+Service -> Service: check schedule + calculate total
+Service -> MySQL: BEGIN / INSERT rental + detail / COMMIT
+Service --> Controller: rental
+Controller --> API: JSON 201 Created
+API --> Customer: rental response
+@enduml
