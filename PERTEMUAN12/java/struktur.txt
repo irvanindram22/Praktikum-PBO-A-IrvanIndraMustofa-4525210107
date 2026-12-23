@@ -1,0 +1,36 @@
+STRUKTUR PROYEK JAVA (MAVEN)
+============================
+
+java/
+|-- pom.xml
+|-- src/
+|   |-- main/
+|   |   `-- java/id/ac/univpancasila/perpustakaan/
+|   |       |-- Main.java
+|   |       |-- denda/       aturan denda dan factory
+|   |       |-- exception/   exception domain
+|   |       |-- model/       model Buku
+|   |       |-- repository/  kontrak dan penyimpanan buku
+|   |       |-- service/     layanan perpustakaan dan menu
+|   |       `-- util/        utilitas format
+|   `-- test/java/id/ac/univpancasila/perpustakaan/
+|       |-- repository/      RepositoryTest
+|       `-- service/         LibraryServiceTest
+`-- target/                  hasil build, dibuat otomatis dan tidak perlu di-commit
+
+Setiap berkas Java harus memiliki deklarasi package yang sesuai dengan lokasi
+foldernya. Contoh:
+
+  src/main/java/id/ac/univpancasila/perpustakaan/model/Buku.java
+  package id.ac.univpancasila.perpustakaan.model;
+
+MENJALANKAN
+-----------
+
+Dari folder java:
+
+  mvn clean test
+  mvn exec:java
+
+`mvn exec:java` menjalankan kelas
+`id.ac.univpancasila.perpustakaan.Main`.
